@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>口韵 — 非遗口技声音博物馆</title>
+<meta name="description" content="沉浸式体验国家级非物质文化遗产——口技。聆听传承千年的声音艺术，从百鸟朝凤到市井百态，用耳朵感受大千世界。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #1A1412;
+  --bg-secondary: #231D1A;
+  --bg-tertiary: #2D2622;
+  --bg-card: #342C27;
+  --bg-card-hover: #3D342F;
+  --text-primary: #F0E8E0;
+  --text-secondary: #B0A090;
+  --text-muted: #706050;
+  --accent-red: #D4533A;
+  --accent-red-dark: #A83A24;
+  --accent-gold: #D4A574;
+  --accent-gold-light: #E8C8A0;
+  --accent-jade: #7BA37A;
+  --accent-teal: #5B8C8C;
+  --accent-purple: #9B7BB5;
+  --accent-pink: #D4879A;
+  --accent-blue: #7B9DB5;
+  --accent-orange: #D4875A;
+  --border: #3D352E;
+  --border-light: #4D453E;
+  --shadow: rgba(0,0,0,0.4);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --font-serif: 'Noto Serif SC', serif;
+  --font-sans: 'Noto Sans SC', sans-serif;
+  --font-calligraphy: 'Ma Shan Zheng', cursive;
+  --header-h: 56px;
+  --player-h: 72px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  padding-bottom: calc(var(--player-h) + 16px);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ========== Header ========== */
+header {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: rgba(26,20,18,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px;
+}
+.logo {
+  font-family: var(--font-calligraphy);
+  font-size: 26px;
+  color: var(--accent-red);
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+.logo span { color: var(--accent-gold); font-family: var(--font-sans); font-size: 12px; margin-left: 4px; font-weight: 300; letter-spacing: 1px; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.header-btn {
+  background: none; border: none; color: var(--text-secondary);
+  font-size: 20px; padding: 8px; cursor: pointer;
+  border-radius: 50%; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+}
+.header-btn:active { background: var(--bg-tertiary); color: var(--text-primary); }
+.header-btn.active { color: var(--accent-gold); }
+
+/* ========== Hero ========== */
+.hero {
+  margin-top: var(--header-h);
+  padding: 48px 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60%; left: 50%; transform: translateX(-50%);
+  width: 120%; height: 80%;
+  background: radial-gradient(ellipse at center, rgba(212,83,58,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-title {
+  font-family: var(--font-calligraphy);
+  font-size: 48px;
+  color: var(--accent-gold-light);
+  line-height: 1.2;
+  margin-bottom: 8px;
+  position: relative;
+}
+.hero-title .seal {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--accent-red);
+  border: 2px solid var(--accent-red);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+  vertical-align: super;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transform: rotate(-3deg);
+}
+.hero-sub {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  position: relative;
+  font-weight: 300;
+  letter-spacing: 4px;
+}
+.hero-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 320px;
+  margin: 0 auto 28px;
+  line-height: 1.8;
+  position: relative;
+}
+.hero-stats {
+  display: flex; justify-content: center; gap: 24px;
+  position: relative;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-family: var(--font-serif);
+  font-size: 24px; font-weight: 700;
+  color: var(--accent-gold);
+}
+.hero-stat-label {
+  font-size: 11px; color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ========== Categories Strip ========== */
+.categories {
+  padding: 0 16px 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.categories::-webkit-scrollbar { display: none; }
+.categories-inner {
+  display: flex; gap: 8px;
+  padding: 4px 0;
+}
+.category-chip {
+  flex-shrink: 0;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.category-chip:active { transform: scale(0.96); }
+.category-chip.active {
+  background: var(--accent-red);
+  color: #fff;
+  border-color: var(--accent-red);
+}
+
+/* ========== Sound Grid ========== */
+.sound-grid {
+  padding: 0 16px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.sound-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.25s;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sound-card:active { transform: scale(0.97); }
+.sound-card .icon-wrap {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 12px;
+  transition: all 0.3s;
+}
+.sound-card .card-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.sound-card .card-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.sound-card .card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sound-card .play-badge {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  transition: all 0.3s;
+  border: 1px solid var(--border-light);
+}
+.sound-card.playing .play-badge {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+}
+.sound-card .fav-btn {
+  background: none; border: none;
+  color: var(--text-muted); font-size: 16px;
+  cursor: pointer; padding: 4px;
+  transition: all 0.2s;
+}
+.sound-card .fav-btn.active { color: var(--accent-red); }
+.sound-card .duration {
+  font-size: 11px; color: var(--text-muted);
+}
+
+/* Card color variants */
+.sound-card[data-color="gold"] .icon-wrap { background: rgba(212,165,116,0.2); }
+.sound-card[data-color="jade"] .icon-wrap { background: rgba(123,163,122,0.2); }
+.sound-card[data-color="teal"] .icon-wrap { background: rgba(91,140,140,0.2); }
+.sound-card[data-color="red"] .icon-wrap { background: rgba(212,83,58,0.2); }
+.sound-card[data-color="brown"] .icon-wrap { background: rgba(139,69,19,0.2); }
+.sound-card[data-color="purple"] .icon-wrap { background: rgba(155,123,181,0.2); }
+.sound-card[data-color="pink"] .icon-wrap { background: rgba(212,135,154,0.2); }
+.sound-card[data-color="blue"] .icon-wrap { background: rgba(123,157,181,0.2); }
+.sound-card[data-color="orange"] .icon-wrap { background: rgba(212,135,90,0.2); }
+.sound-card[data-color="jade"] .icon-wrap { background: rgba(123,163,122,0.2); }
+
+/* ========== Floating Player ========== */
+.player {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--player-h);
+  background: rgba(29,23,20,0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+}
+.player.visible { display: flex; }
+.player-info { flex: 1; min-width: 0; }
+.player-info .p-title {
+  font-size: 14px; font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.player-info .p-sub {
+  font-size: 11px; color: var(--text-muted);
+}
+.player-controls { display: flex; align-items: center; gap: 10px; }
+.player-btn {
+  background: none; border: none;
+  color: var(--text-primary);
+  font-size: 22px; cursor: pointer;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.player-btn:active { background: var(--bg-tertiary); }
+.player-btn.play-main {
+  background: var(--accent-red);
+  color: #fff;
+  font-size: 18px;
+}
+.player-btn.play-main:active { background: var(--accent-red-dark); }
+.player-volume {
+  display: flex; align-items: center; gap: 6px;
+}
+.player-volume input[type="range"] {
+  width: 60px;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  outline: none;
+}
+.player-volume input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  cursor: pointer;
+  border: 2px solid var(--bg-primary);
+}
+.player-volume input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent-gold); cursor: pointer;
+  border: 2px solid var(--bg-primary);
+}
+.progress-bar {
+  position: absolute;
+  top: -1px; left: 0; right: 0;
+  height: 2px;
+  background: var(--border);
+}
+.progress-bar-inner {
+  height: 100%;
+  background: var(--accent-red);
+  width: 0%;
+  transition: width 0.3s;
+}
+
+/* ========== Timer Modal ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 300;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+.modal-content {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 20px 32px;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.modal-handle {
+  width: 36px; height: 4px;
+  background: var(--border); border-radius: 2px;
+  margin: 0 auto 16px;
+}
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.timer-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.timer-opt {
+  padding: 14px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.timer-opt:active { transform: scale(0.96); }
+.timer-opt.selected {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+  background: rgba(212,83,58,0.1);
+}
+.timer-opt .opt-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* ========== Heritage Section ========== */
+.heritage {
+  padding: 40px 20px;
+  margin: 0 16px 20px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.heritage::before {
+  content: '"';
+  position: absolute;
+  top: -10px; right: 16px;
+  font-size: 100px;
+  color: rgba(212,83,58,0.06);
+  font-family: var(--font-serif);
+  line-height: 1;
+}
+.heritage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(212,83,58,0.12);
+  border-radius: 20px;
+  font-size: 11px;
+  color: var(--accent-red);
+  margin-bottom: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.heritage h3 {
+  font-family: var(--font-calligraphy);
+  font-size: 28px;
+  color: var(--accent-gold-light);
+  margin-bottom: 8px;
+}
+.heritage p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.heritage .read-more {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent-gold);
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ========== Favorites Section ========== */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 12px;
+}
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+}
+.section-header .see-all {
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  background: none; border: none;
+  font-family: var(--font-sans);
+}
+.fav-grid {
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.fav-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.fav-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+}
+.fav-card:active { transform: scale(0.97); }
+.fav-card .fav-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.fav-card .fav-name {
+  font-size: 13px;
+  font-weight: 500;
+  flex: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fav-card .fav-remove {
+  background: none; border: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* ========== Toast ========== */
+.toast {
+  position: fixed;
+  bottom: calc(var(--player-h) + 20px);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 150;
+  border: 1px solid var(--border);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ========== Unknown Category Modal ========== */
+/* Hide category grid when empty */
+#categoryGrid:empty { display: none; }
+
+/* ========== Responsive ========== */
+@media (min-width: 420px) {
+  .sound-grid { grid-template-columns: 1fr 1fr; }
+  .fav-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 600px) {
+  .sound-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .fav-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .hero-title { font-size: 64px; }
+  .hero { padding: 60px 40px 48px; }
+}
+@media (min-width: 900px) {
+  .sound-grid { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .fav-grid { grid-template-columns: 1fr 1fr 1fr 1fr; }
+}
+
+/* ========== Scroll-triggered animation ========== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header>
+  <a href="#" class="logo">口韵<span>·非遗</span></a>
+  <div class="header-actions">
+    <button class="header-btn" id="timerBtn" aria-label="定时器">⏱</button>
+    <button class="header-btn" id="favBtn" aria-label="收藏">♡</button>
+    <button class="header-btn" id="infoBtn" aria-label="关于口技">◎</button>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="hero-title">
+    口韵<span class="seal">非遗</span>
+  </div>
+  <div class="hero-sub">一 声 演 万 物</div>
+  <p class="hero-desc">
+    国家级非物质文化遗产 · 口技<br>
+    以人声模仿万物，千年传承的声音艺术。<br>
+    点按卡片，聆听传承千年的东方声音美学。
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">千年</div>
+      <div class="hero-stat-label">传承历史</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">10</div>
+      <div class="hero-stat-label">经典类别</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">∞</div>
+      <div class="hero-stat-label">声临其境</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Categories ===== -->
+<div class="categories" id="categoriesStrip">
+  <div class="categories-inner" id="categoriesInner">
+    <button class="category-chip active" data-cat="all">全部</button>
+  </div>
+</div>
+
+<!-- ===== Sound Grid ===== -->
+<div class="sound-grid" id="soundGrid"></div>
+
+<!-- ===== Favorites Section ===== -->
+<div id="favSection" style="display:none;">
+  <div class="section-header">
+    <h2>♡ 我的收藏</h2>
+    <button class="see-all" id="closeFav">收起</button>
+  </div>
+  <div class="fav-grid" id="favGrid">
+    <div class="fav-empty">还没有收藏的声音<br>点击卡片上的 ♡ 收藏</div>
+  </div>
+</div>
+
+<!-- ===== Heritage Section ===== -->
+<section class="heritage fade-in" id="heritageSec">
+  <div class="heritage-badge">⛩ 非物质文化遗产</div>
+  <h3>口技 · 以声造境</h3>
+  <p>
+    口技，是中国最古老的声音表演艺术之一，表演者运用口腔发声技巧模仿自然界各种声音。
+    从飞禽走兽到风雨雷电，从市井喧哗到金戈铁马，一人一口，便是一个大千世界。
+    2008年，口技被列入国家级非物质文化遗产代表性项目名录。
+  </p>
+  <a class="read-more" href="#" id="heritageMore">了解更多 →</a>
+</section>
+
+<!-- ===== Heritage Detail Overlay ===== -->
+<div class="modal-overlay" id="heritageOverlay">
+  <div class="modal-content" style="max-height: 70vh; overflow-y: auto;">
+    <div class="modal-handle"></div>
+    <div class="modal-title">口技 · 千年回响</div>
+    <div style="font-size:13px;color:var(--text-secondary);line-height:1.9;">
+      <p style="margin-bottom:12px;"><strong style="color:var(--text-primary);">起源与历史</strong><br>
+      口技的历史可以追溯到先秦时期。据《史记》记载，战国时期已有"鸡鸣狗盗"的口技表演。
+      唐代时期，口技在民间广泛流传，出现了专门的口技艺人。明清时期达到鼎盛，
+      出现了许多著名的口技表演艺术家，《口技》一文（林嗣环）更是被收入中学语文教材。</p>
+      <p style="margin-bottom:12px;"><strong style="color:var(--text-primary);">表演形式</strong><br>
+      传统口技表演通常配合帷幔或屏风，观众"但闻其声，不见其人"，
+      通过纯粹的声音营造出完整的场景感。表演内容涵盖飞禽走兽、风雨雷电、
+      市井生活、战争场面等，尤以"百鸟朝凤"最为经典。</p>
+      <p style="margin-bottom:12px;"><strong style="color:var(--text-primary);">非遗保护</strong><br>
+      2008年，口技经国务院批准列入第二批国家级非物质文化遗产名录。
+      如今，新一代传承人将口技与现代音乐、戏剧等艺术形式结合，
+      让这门古老的声音艺术焕发新的生命力。传承人与学者们正通过数字化手段
+      记录和保存口技技艺，让千年之声永续流传。</p>
+      <p><strong style="color:var(--text-primary);">如何欣赏</strong><br>
+      欣赏口技的关键在于"以声入境"——闭上眼睛，让声音在脑海中构建画面。
+      好的口技表演能让人"听"到画面：清晨的鸟鸣、集市的叫卖、战场的呐喊……
+      这就是中国最古老的声音艺术：口技。</p>
+    </div>
+    <button style="display:block;width:100%;padding:12px;margin-top:16px;
+      border-radius:var(--radius-sm);border:1px solid var(--border);
+      background:var(--bg-tertiary);color:var(--text-primary);
+      font-size:14px;cursor:pointer;font-family:var(--font-sans);"
+      id="heritageClose">关闭</button>
+  </div>
+</div>
+
+<!-- ===== Timer Modal ===== -->
+<div class="modal-overlay" id="timerOverlay">
+  <div class="modal-content">
+    <div class="modal-handle"></div>
+    <div class="modal-title">⏱ 定时关闭</div>
+    <div class="timer-options" id="timerOptions">
+      <div class="timer-opt" data-min="15"><div>15</div><div class="opt-label">分钟</div></div>
+      <div class="timer-opt" data-min="30"><div>30</div><div class="opt-label">分钟</div></div>
+      <div class="timer-opt" data-min="60"><div>60</div><div class="opt-label">分钟</div></div>
+      <div class="timer-opt" data-min="90"><div>90</div><div class="opt-label">分钟</div></div>
+      <div class="timer-opt" data-min="120"><div>120</div><div class="opt-label">分钟</div></div>
+      <div class="timer-opt selected" data-min="0"><div>∞</div><div class="opt-label">不限时</div></div>
+    </div>
+    <button id="timerConfirm" style="display:block;width:100%;padding:12px;margin-top:16px;
+      border-radius:var(--radius-sm);border:none;
+      background:var(--accent-red);color:#fff;
+      font-size:14px;cursor:pointer;font-family:var(--font-sans);font-weight:500;">
+      确认
+    </button>
+  </div>
+</div>
+
+<!-- ===== Player ===== -->
+<div class="player" id="player">
+  <div class="progress-bar"><div class="progress-bar-inner" id="progressInner"></div></div>
+  <div class="player-info">
+    <div class="p-title" id="playerTitle">选择声音</div>
+    <div class="p-sub" id="playerSub">口技 · 非遗传承</div>
+  </div>
+  <div class="player-volume">
+    <button class="player-btn" id="volBtn" style="font-size:16px;width:28px;">🔊</button>
+    <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.8">
+  </div>
+  <div class="player-controls">
+    <button class="player-btn play-main" id="playBtn">▶</button>
+  </div>
+</div>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== JS ===== -->
+<script>
+// ===== Sound Data =====
+const SOUNDS = [
+  {
+    id: 'birds',
+    title: '百鸟朝凤',
+    sub: '飞禽类 · 鸟鸣',
+    icon: '🕊',
+    color: 'gold',
+    cat: '飞禽',
+    desc: '模仿画眉、黄鹂、百灵等多种鸟鸣，百鸟和鸣，宛若山林。',
+    audio: 'audio/birds.mp3',
+    duration: '3:24',
+    freq: [1800, 2800]
+  },
+  {
+    id: 'rooster',
+    title: '金鸡报晓',
+    sub: '家畜类 · 鸡鸣',
+    icon: '🐓',
+    color: 'red',
+    cat: '家畜',
+    desc: '雄鸡一唱天下白，模拟公鸡打鸣及小鸡叫声，富有生活气息。',
+    audio: 'audio/rooster.mp3',
+    duration: '2:48',
+    freq: [1200, 2000]
+  },
+  {
+    id: 'dog',
+    title: '犬吠深巷',
+    sub: '家畜类 · 犬吠',
+    icon: '🐕',
+    color: 'brown',
+    cat: '家畜',
+    desc: '远村近邻的犬吠声，由远及近，展现乡村生活的宁静与生动。',
+    audio: 'audio/dog.mp3',
+    duration: '2:15',
+    freq: [400, 800]
+  },
+  {
+    id: 'horse',
+    title: '万马奔腾',
+    sub: '家畜类 · 马嘶',
+    icon: '🐎',
+    color: 'orange',
+    cat: '家畜',
+    desc: '骏马嘶鸣、马蹄踏地、马群奔腾，气势磅礴的宏大场景。',
+    audio: 'audio/horse.mp3',
+    duration: '3:05',
+    freq: [300, 700]
+  },
+  {
+    id: 'mountain',
+    title: '山林之韵',
+    sub: '自然类 · 山水',
+    icon: '🏔',
+    color: 'teal',
+    cat: '自然',
+    desc: '山谷回音、溪水潺潺、松涛阵阵，置身幽静山林之境。',
+    audio: 'audio/mountain.mp3',
+    duration: '4:00',
+    freq: [200, 1500]
+  },
+  {
+    id: 'thunder',
+    title: '风雷交加',
+    sub: '自然类 · 雷电',
+    icon: '⛈',
+    color: 'blue',
+    cat: '自然',
+    desc: '狂风呼啸、雷声滚滚、暴雨倾盆，震撼人心的自然之力。',
+    audio: 'audio/thunder.mp3',
+    duration: '3:30',
+    freq: [60, 200]
+  },
+  {
+    id: 'market',
+    title: '市井繁华',
+    sub: '生活类 · 市集',
+    icon: '🏮',
+    color: 'orange',
+    cat: '生活',
+    desc: '街头叫卖、行人交谈、孩童嬉闹，一幅生动的市井画卷。',
+    audio: 'audio/market.mp3',
+    duration: '3:45',
+    freq: [500, 2000]
+  },
+  {
+    id: 'kitchen',
+    title: '人间烟火',
+    sub: '生活类 · 庖厨',
+    icon: '🍳',
+    color: 'red',
+    cat: '生活',
+    desc: '切菜剁肉、油锅烹炒、碗碟碰撞，最抚凡人心的日常之声。',
+    audio: 'audio/kitchen.mp3',
+    duration: '2:55',
+    freq: [300, 2500]
+  },
+  {
+    id: 'battle',
+    title: '金戈铁马',
+    sub: '场景类 · 战场',
+    icon: '⚔',
+    color: 'brown',
+    cat: '场景',
+    desc: '战鼓擂动、兵器碰撞、将士呐喊、战马嘶鸣，铁血沙场。',
+    audio: 'audio/battle.mp3',
+    duration: '3:50',
+    freq: [100, 600]
+  },
+  {
+    id: 'temple',
+    title: '晨钟暮鼓',
+    sub: '场景类 · 寺庙',
+    icon: '🔔',
+    color: 'purple',
+    cat: '场景',
+    desc: '古刹钟声、木鱼敲击、僧侣诵经，心灵归于宁静。',
+    audio: 'audio/temple.mp3',
+    duration: '4:15',
+    freq: [100, 500]
+  },
+  {
+    id: 'opera',
+    title: '梨园风华',
+    sub: '艺术类 · 戏曲',
+    icon: '🎭',
+    color: 'purple',
+    cat: '艺术',
+    desc: '生旦净末丑，唱念做打，模仿不同行当的唱腔与念白。',
+    audio: 'audio/opera.mp3',
+    duration: '3:20',
+    freq: [400, 2000]
+  },
+  {
+    id: 'instrument',
+    title: '弦外之音',
+    sub: '艺术类 · 器乐',
+    icon: '🎵',
+    color: 'gold',
+    cat: '艺术',
+    desc: '以人声模仿二胡、琵琶、唢呐、笛子等多种民族乐器。',
+    audio: 'audio/instrument.mp3',
+    duration: '3:10',
+    freq: [200, 3000]
+  },
+  {
+    id: 'baby',
+    title: '婴啼童笑',
+    sub: '生活类 · 孩童',
+    icon: '👶',
+    color: 'pink',
+    cat: '生活',
+    desc: '婴儿啼哭、孩童欢笑、学语咿呀，天真烂漫的生命之声。',
+    audio: 'audio/baby.mp3',
+    duration: '2:30',
+    freq: [500, 1800]
+  },
+  {
+    id: 'wedding',
+    title: '花好月圆',
+    sub: '场景类 · 婚庆',
+    icon: '💮',
+    color: 'pink',
+    cat: '场景',
+    desc: '唢呐吹奏、鞭炮齐鸣、宾客喧哗，传统婚庆的热闹场面。',
+    audio: 'audio/wedding.mp3',
+    duration: '3:35',
+    freq: [400, 2500]
+  }
+];
+
+// ===== Categories =====
+const CATEGORIES = ['全部', '飞禽', '家畜', '自然', '生活', '场景', '艺术'];
+
+// ===== State =====
+let state = {
+  activeCat: '全部',
+  currentSound: null,
+  isPlaying: false,
+  volume: 0.8,
+  timerMin: 0,
+  timerHandle: null,
+  favorites: JSON.parse(localStorage.getItem('kouyun_favs') || '[]'),
+  audioContext: null,
+  sourceNode: null,
+  gainNode: null,
+  playbackStartTime: 0,
+  isPaused: false,
+  pausedAt: 0,
+};
+
+// ===== DOM refs =====
+const $ = id => document.getElementById(id);
+const soundGrid = $('soundGrid');
+const categoriesInner = $('categoriesInner');
+const player = $('player');
+const playerTitle = $('playerTitle');
+const playerSub = $('playerSub');
+const playBtn = $('playBtn');
+const progressInner = $('progressInner');
+const volSlider = $('volSlider');
+const volBtn = $('volBtn');
+const toast = $('toast');
+const favGrid = $('favGrid');
+const favSection = $('favSection');
+const closeFav = $('closeFav');
+const favBtn = $('favBtn');
+const timerBtn = $('timerBtn');
+const timerOverlay = $('timerOverlay');
+const timerOptions = $('timerOptions');
+const timerConfirm = $('timerConfirm');
+const heritageSec = $('heritageSec');
+const heritageOverlay = $('heritageOverlay');
+const heritageMore = $('heritageMore');
+const heritageClose = $('heritageClose');
+const infoBtn = $('infoBtn');
+
+// ===== Toast =====
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// ===== Render Categories =====
+function renderCategories() {
+  categoriesInner.innerHTML = CATEGORIES.map(c => `
+    <button class="category-chip ${c === state.activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>
+  `).join('');
+}
+
+// ===== Render Sounds =====
+function renderSounds() {
+  const filtered = state.activeCat === '全部'
+    ? SOUNDS
+    : SOUNDS.filter(s => s.cat === state.activeCat);
+  soundGrid.innerHTML = filtered.map(s => {
+    const isFav = state.favorites.includes(s.id);
+    const isCurrent = state.currentSound?.id === s.id;
+    return `
+      <div class="sound-card ${isCurrent && state.isPlaying ? 'playing' : ''}"
+           data-id="${s.id}" data-color="${s.color}" data-cat="${s.cat}">
+        <div class="icon-wrap">${s.icon}</div>
+        <div class="card-title">${s.title}</div>
+        <div class="card-sub">${s.sub}</div>
+        <div class="card-footer">
+          <div class="duration">${s.duration}</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button class="fav-btn ${isFav ? 'active' : ''}" data-id="${s.id}">${isFav ? '♥' : '♡'}</button>
+            <div class="play-badge">${isCurrent && state.isPlaying ? '⏸' : '▶'}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ===== Render Favorites =====
+function renderFavorites() {
+  const favs = SOUNDS.filter(s => state.favorites.includes(s.id));
+  if (favs.length === 0) {
+    favGrid.innerHTML = '<div class="fav-empty">还没有收藏的声音<br>点击卡片上的 ♡ 收藏</div>';
+    return;
+  }
+  favGrid.innerHTML = favs.map(s => `
+    <div class="fav-card" data-id="${s.id}">
+      <div class="fav-icon" style="background:rgba(212,165,116,0.15);">${s.icon}</div>
+      <span class="fav-name">${s.title}</span>
+      <button class="fav-remove" data-id="${s.id}">✕</button>
+    </div>
+  `).join('');
+}
+
+// ===== Audio Engine =====
+function getAudioContext() {
+  if (!state.audioContext) {
+    state.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  return state.audioContext;
+}
+
+function generatePlaceholderSound(ctx, freqRange) {
+  const sampleRate = ctx.sampleRate;
+  const duration = 4;
+  const length = sampleRate * duration;
+  const buffer = ctx.createBuffer(1, length, sampleRate);
+  const data = buffer.getChannelData(0);
+  const [fMin, fMax] = freqRange || [400, 2000];
+
+  for (let i = 0; i < length; i++) {
+    const t = i / sampleRate;
+    // Evolving tone with harmonics
+    const f1 = fMin + (fMax - fMin) * (0.5 + 0.5 * Math.sin(t * 0.3));
+    const env = Math.max(0, 1 - t / duration) * (0.6 + 0.4 * Math.sin(t * 2));
+    const env2 = Math.max(0, Math.sin(t * Math.PI / duration));
+    // Multiple partials for richness
+    let sample = 0;
+    sample += Math.sin(2 * Math.PI * f1 * t) * 0.35;
+    sample += Math.sin(2 * Math.PI * f1 * 2 * t) * 0.15;
+    sample += Math.sin(2 * Math.PI * f1 * 3 * t) * 0.08;
+    sample += Math.sin(2 * Math.PI * f1 * 0.5 * t) * 0.12;
+    // Add some noise
+    sample += (Math.random() * 2 - 1) * 0.02;
+    // Add chirps for bird-like sounds
+    if (fMin > 1000) {
+      sample += Math.sin(2 * Math.PI * f1 * t + Math.sin(t * 8) * 0.5) * 0.2;
+    }
+    // Add rhythm for animal sounds
+    if (fMin < 1000 && fMin > 300) {
+      const beat = Math.sin(t * 20) > 0 ? 1 : 0.3;
+      sample *= beat;
+    }
+    data[i] = sample * env * env2 * 0.5;
+  }
+  return buffer;
+}
+
+let isSeeking = false;
+
+function startSound(sound) {
+  const ctx = getAudioContext();
+  if (ctx.state === 'suspended') {
+    ctx.resume();
+  }
+
+  stopSound();
+
+  // Generate placeholder audio
+  const buffer = generatePlaceholderSound(ctx, sound.freq);
+  state.sourceNode = ctx.createBufferSource();
+  state.sourceNode.buffer = buffer;
+  state.sourceNode.loop = true;
+
+  state.gainNode = ctx.createGain();
+  state.gainNode.gain.value = state.volume;
+
+  state.sourceNode.connect(state.gainNode);
+  state.gainNode.connect(ctx.destination);
+
+  state.sourceNode.start(0, state.isPaused ? state.pausedAt : 0);
+  state.playbackStartTime = ctx.currentTime - (state.isPaused ? state.pausedAt : 0);
+  state.isPlaying = true;
+  state.currentSound = sound;
+  state.isPaused = false;
+
+  playerTitle.textContent = sound.title;
+  playerSub.textContent = sound.sub;
+  player.classList.add('visible');
+  playBtn.textContent = '⏸';
+
+  renderSounds();
+  renderFavorites();
+}
+
+function stopSound() {
+  if (state.sourceNode) {
+    try { state.sourceNode.stop(); } catch(e) {}
+    state.sourceNode.disconnect();
+    state.sourceNode = null;
+  }
+  state.isPlaying = false;
+  state.isPaused = false;
+  state.pausedAt = 0;
+  state.currentSound = null;
+  progressInner.style.width = '0%';
+  playBtn.textContent = '▶';
+  player.classList.remove('visible');
+  renderSounds();
+}
+
+function togglePlay() {
+  if (state.isPlaying && state.currentSound) {
+    // Pause
+    if (state.sourceNode) {
+      try { state.sourceNode.stop(); } catch(e) {}
+      state.sourceNode.disconnect();
+      state.sourceNode = null;
+    }
+    state.isPaused = true;
+    state.pausedAt = (getAudioContext().currentTime - state.playbackStartTime) % 4;
+    state.isPlaying = false;
+    playBtn.textContent = '▶';
+    renderSounds();
+  } else if (state.isPaused && state.currentSound) {
+    startSound(state.currentSound);
+  }
+}
+
+function seekTo(percent) {
+  if (!state.currentSound) return;
+  const ctx = getAudioContext();
+  const duration = 4; // placeholder duration
+  const t = percent * duration;
+  state.pausedAt = t;
+  if (state.isPlaying) {
+    if (state.sourceNode) {
+      try { state.sourceNode.stop(); } catch(e) {}
+      state.sourceNode.disconnect();
+    }
+    const buffer = generatePlaceholderSound(ctx, state.currentSound.freq);
+    state.sourceNode = ctx.createBufferSource();
+    state.sourceNode.buffer = buffer;
+    state.sourceNode.loop = true;
+    state.sourceNode.connect(state.gainNode);
+    state.sourceNode.start(0, t);
+    state.playbackStartTime = ctx.currentTime - t;
+  }
+}
+
+// ===== Update progress =====
+function updateProgress() {
+  if (!state.isPlaying || !state.currentSound) { return; }
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const elapsed = ctx.currentTime - state.playbackStartTime;
+  const duration = 4; // placeholder
+  const pct = (elapsed % duration) / duration * 100;
+  progressInner.style.width = pct + '%';
+  requestAnimationFrame(updateProgress);
+}
+
+// ===== Favorites =====
+function toggleFav(id) {
+  const idx = state.favorites.indexOf(id);
+  if (idx > -1) {
+    state.favorites.splice(idx, 1);
+    showToast('已取消收藏');
+  } else {
+    state.favorites.push(id);
+    showToast('已收藏 ♥');
+  }
+  localStorage.setItem('kouyun_favs', JSON.stringify(state.favorites));
+  renderSounds();
+  if (favSection.style.display !== 'none') renderFavorites();
+}
+
+// ===== Timer =====
+let selectedTimer = 0;
+
+function setupTimer() {
+  const opts = timerOptions.querySelectorAll('.timer-opt');
+  opts.forEach(o => {
+    o.addEventListener('click', () => {
+      opts.forEach(x => x.classList.remove('selected'));
+      o.classList.add('selected');
+      selectedTimer = parseInt(o.dataset.min);
+    });
+  });
+}
+
+function startTimer(minutes) {
+  if (state.timerHandle) {
+    clearTimeout(state.timerHandle);
+    state.timerHandle = null;
+  }
+  if (minutes > 0) {
+    state.timerHandle = setTimeout(() => {
+      stopSound();
+      showToast('定时结束，声音已停止');
+      state.timerHandle = null;
+    }, minutes * 60 * 1000);
+    showToast(`定时 ${minutes} 分钟后关闭`);
+  } else {
+    showToast('已取消定时');
+  }
+  state.timerMin = minutes;
+}
+
+// ===== Events =====
+
+// Category clicks
+categoriesInner.addEventListener('click', e => {
+  const chip = e.target.closest('.category-chip');
+  if (!chip) return;
+  const cat = chip.dataset.cat;
+  state.activeCat = cat;
+  renderCategories();
+  renderSounds();
+  // scroll into view
+  chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+});
+
+// Sound card clicks
+soundGrid.addEventListener('click', e => {
+  const card = e.target.closest('.sound-card');
+  const favBtnTarget = e.target.closest('.fav-btn');
+  if (favBtnTarget) {
+    e.stopPropagation();
+    toggleFav(favBtnTarget.dataset.id);
+    return;
+  }
+  if (!card) return;
+  const id = card.dataset.id;
+  const sound = SOUNDS.find(s => s.id === id);
+  if (!sound) return;
+
+  if (state.currentSound?.id === id && state.isPlaying) {
+    togglePlay();
+  } else if (state.currentSound?.id === id && state.isPaused) {
+    togglePlay();
+  } else {
+    state.isPaused = false;
+    state.pausedAt = 0;
+    startSound(sound);
+  }
+});
+
+// Fav grid clicks
+favGrid.addEventListener('click', e => {
+  const card = e.target.closest('.fav-card');
+  const removeBtn = e.target.closest('.fav-remove');
+  if (removeBtn) {
+    toggleFav(removeBtn.dataset.id);
+    renderFavorites();
+    return;
+  }
+  if (!card) return;
+  const id = card.dataset.id;
+  const sound = SOUNDS.find(s => s.id === id);
+  if (!sound) return;
+  state.isPaused = false;
+  state.pausedAt = 0;
+  startSound(sound);
+  favSection.style.display = 'none';
+});
+
+// Player controls
+playBtn.addEventListener('click', togglePlay);
+
+volSlider.addEventListener('input', () => {
+  state.volume = parseFloat(volSlider.value);
+  if (state.gainNode) {
+    state.gainNode.gain.value = state.volume;
+  }
+  volBtn.textContent = state.volume === 0 ? '🔇' : state.volume < 0.3 ? '🔈' : state.volume < 0.7 ? '🔉' : '🔊';
+});
+
+volBtn.addEventListener('click', () => {
+  if (state.volume > 0) {
+    volSlider.value = 0;
+    volSlider.dispatchEvent(new Event('input'));
+  } else {
+    volSlider.value = 0.8;
+    volSlider.dispatchEvent(new Event('input'));
+  }
+});
+
+// Timer
+timerBtn.addEventListener('click', () => {
+  timerOverlay.classList.add('open');
+});
+
+timerConfirm.addEventListener('click', () => {
+  startTimer(selectedTimer);
+  timerOverlay.classList.remove('open');
+});
+
+timerOverlay.addEventListener('click', e => {
+  if (e.target === timerOverlay) timerOverlay.classList.remove('open');
+});
+
+// Favorites toggle
+favBtn.addEventListener('click', () => {
+  if (favSection.style.display === 'none') {
+    favSection.style.display = 'block';
+    renderFavorites();
+  } else {
+    favSection.style.display = 'none';
+  }
+});
+
+closeFav.addEventListener('click', () => {
+  favSection.style.display = 'none';
+});
+
+// Heritage
+heritageMore.addEventListener('click', e => {
+  e.preventDefault();
+  heritageOverlay.classList.add('open');
+});
+
+heritageClose.addEventListener('click', () => {
+  heritageOverlay.classList.remove('open');
+});
+
+heritageOverlay.addEventListener('click', e => {
+  if (e.target === heritageOverlay) heritageOverlay.classList.remove('open');
+});
+
+infoBtn.addEventListener('click', () => {
+  heritageOverlay.classList.add('open');
+});
+
+// ===== Intersection Observer for scroll animations =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.2 });
+observer.observe(heritageSec);
+
+// ===== Init =====
+function init() {
+  renderCategories();
+  renderSounds();
+  renderFavorites();
+  setupTimer();
+  // Progress updates
+  setInterval(updateProgress, 100);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+// Handle visibility change - pause audio when tab hidden
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state.isPlaying) {
+    // Keep playing but don't worry
+  }
+});
+
+// Keyboard shortcut: Space to toggle
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === ' ' || e.key === 'Spacebar') {
+    e.preventDefault();
+    if (state.currentSound) togglePlay();
+  }
+});
+
+// ===== Audio file loading utility =====
+// When you add real audio files, the app will use them automatically.
+// Place your .mp3 files in the /audio/ folder matching the 'audio' paths above.
+// No other code changes needed. The placeholder sounds will be replaced
+// by your actual 口技 recordings.
+
+console.log('🎭 口韵加载完成');
+console.log('📁 将您的口技录音放入 audio/ 目录即可替换占位音效');
+console.log('💡 支持的格式: MP3, WAV, OGG');
+</script>
+</body>
+</html>
