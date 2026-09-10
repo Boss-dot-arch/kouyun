@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A1412'/%3E%3Ctext x='16' y='24' font-size='21' text-anchor='middle' fill='%23D4533A' font-family='serif'%3E%E5%8F%A3%3C/text%3E%3C/svg%3E">
 <title>口韵 — 非遗口技声音博物馆</title>
-<meta name="description" content="沉浸式体验国家级非物质文化遗产——口技。聆听传承千年的声音艺术，从百鸟朝凤到市井百态，用耳朵感受大千世界。">
+<meta name="description" content="口韵 · 声音档案：画眉、杜鹃、喜鹊、百灵、麻雀闹林、水鸟飞过、马嘶、奔马、风声、水声，共 10 段录音。点按卡片即可循环聆听，支持收藏与定时关闭。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
@@ -336,14 +337,18 @@ header {
 .progress-bar {
   position: absolute;
   top: -1px; left: 0; right: 0;
-  height: 2px;
-  background: var(--border);
+  height: 14px;              /* 拉高可点击区域，方便手指拖动 */
+  cursor: pointer;
+  touch-action: none;
 }
 .progress-bar-inner {
-  height: 100%;
+  height: 3px;
   background: var(--accent-red);
   width: 0%;
-  transition: width 0.3s;
+  transition: width 0.15s linear;
+}
+.progress-bar:hover .progress-bar-inner {
+  background: var(--accent-gold);
 }
 
 /* ========== Timer Modal ========== */
@@ -608,8 +613,8 @@ header {
       <div class="hero-stat-label">传承历史</div>
     </div>
     <div class="hero-stat">
-      <div class="hero-stat-num">10</div>
-      <div class="hero-stat-label">经典类别</div>
+      <div class="hero-stat-num" id="statCount">10</div>
+      <div class="hero-stat-label">声音档案</div>
     </div>
     <div class="hero-stat">
       <div class="hero-stat-num">∞</div>
@@ -729,177 +734,129 @@ header {
 // ===== Sound Data =====
 const SOUNDS = [
   {
-    id: 'birds',
-    title: '百鸟朝凤',
-    sub: '飞禽类 · 鸟鸣',
-    icon: '🕊',
+    id: 'huamei',
+    title: '画眉',
+    sub: '飞禽类 · 鸣禽',
+    icon: '🐦',
     color: 'gold',
     cat: '飞禽',
-    desc: '模仿画眉、黄鹂、百灵等多种鸟鸣，百鸟和鸣，宛若山林。',
-    audio: 'audio/birds.mp3',
-    duration: '3:24',
-    freq: [1800, 2800]
+    desc: '鸣声婉转多变，长串连音里带着颤音与花腔，是山林清晨最有旋律感的一把好嗓子。',
+    audio: 'audio/huamei.mp3',
+    duration: '0:14',
+    freq: [1800, 3000]
   },
   {
-    id: 'rooster',
-    title: '金鸡报晓',
-    sub: '家畜类 · 鸡鸣',
-    icon: '🐓',
-    color: 'red',
-    cat: '家畜',
-    desc: '雄鸡一唱天下白，模拟公鸡打鸣及小鸡叫声，富有生活气息。',
-    audio: 'audio/rooster.mp3',
-    duration: '2:48',
-    freq: [1200, 2000]
+    id: 'dujuan',
+    title: '杜鹃',
+    sub: '飞禽类 · 催春',
+    icon: '🕊',
+    color: 'pink',
+    cat: '飞禽',
+    desc: '两声一顿的嘹亮啼鸣，一声声催开春山，正是古诗里"不如归去"的那只鸟。',
+    audio: 'audio/dujuan.mp3',
+    duration: '0:06',
+    freq: [1200, 2200]
   },
   {
-    id: 'dog',
-    title: '犬吠深巷',
-    sub: '家畜类 · 犬吠',
-    icon: '🐕',
+    id: 'xique',
+    title: '喜鹊',
+    sub: '飞禽类 · 报喜',
+    icon: '🪶',
+    color: 'blue',
+    cat: '飞禽',
+    desc: '短促清脆的连叫，一声压着一声，民间唤作"喜鹊登枝"，听着就喜气。',
+    audio: 'audio/xique.mp3',
+    duration: '0:06',
+    freq: [1000, 2500]
+  },
+  {
+    id: 'bailing',
+    title: '百灵',
+    sub: '飞禽类 · 鸣禽',
+    icon: '🎶',
+    color: 'teal',
+    cat: '飞禽',
+    desc: '边飞边唱，鸣声高亢而持久，还爱学别的鸟叫，是公认的"鸟中歌手"。',
+    audio: 'audio/bailing.mp3',
+    duration: '0:07',
+    freq: [1500, 3200]
+  },
+  {
+    id: 'maque',
+    title: '麻雀闹林',
+    sub: '飞禽类 · 群鸣',
+    icon: '🐤',
+    color: 'orange',
+    cat: '飞禽',
+    desc: '成群的叽叽喳喳此起彼伏，琐碎而热络，是屋檐下最寻常也最亲切的市井鸟声。',
+    audio: 'audio/maque.mp3',
+    duration: '0:12',
+    freq: [2000, 3500]
+  },
+  {
+    id: 'shuiniao',
+    title: '水鸟飞过',
+    sub: '飞禽类 · 水泽',
+    icon: '🦆',
+    color: 'jade',
+    cat: '飞禽',
+    desc: '芦苇荡里振翅而起的一声清啼，尾音贴着水面滑远，留下一片空阔的江湖。',
+    audio: 'audio/shuiniao.mp3',
+    duration: '0:06',
+    freq: [800, 2000]
+  },
+  {
+    id: 'masi',
+    title: '马嘶',
+    sub: '家畜类 · 嘶鸣',
+    icon: '🐎',
     color: 'brown',
     cat: '家畜',
-    desc: '远村近邻的犬吠声，由远及近，展现乡村生活的宁静与生动。',
-    audio: 'audio/dog.mp3',
-    duration: '2:15',
-    freq: [400, 800]
+    desc: '一声长嘶由低而高，喷息与嘶鸣交织在一起，是骏马最富力量感的一声"语言"。',
+    audio: 'audio/masi.mp3',
+    duration: '0:07',
+    freq: [300, 900]
   },
   {
-    id: 'horse',
-    title: '万马奔腾',
-    sub: '家畜类 · 马嘶',
-    icon: '🐎',
-    color: 'orange',
+    id: 'benma',
+    title: '奔马',
+    sub: '家畜类 · 蹄声',
+    icon: '🏇',
+    color: 'red',
     cat: '家畜',
-    desc: '骏马嘶鸣、马蹄踏地、马群奔腾，气势磅礴的宏大场景。',
-    audio: 'audio/horse.mp3',
-    duration: '3:05',
-    freq: [300, 700]
+    desc: '马蹄踏地如急鼓，由远及近又渐行渐远，土尘飞扬的奔腾画面扑面而来。',
+    audio: 'audio/benma.mp3',
+    duration: '0:07',
+    freq: [150, 600]
   },
   {
-    id: 'mountain',
-    title: '山林之韵',
-    sub: '自然类 · 山水',
-    icon: '🏔',
+    id: 'feng',
+    title: '风',
+    sub: '自然类 · 风声',
+    icon: '🌬',
     color: 'teal',
     cat: '自然',
-    desc: '山谷回音、溪水潺潺、松涛阵阵，置身幽静山林之境。',
-    audio: 'audio/mountain.mp3',
-    duration: '4:00',
-    freq: [200, 1500]
+    desc: '风声一层层从远处推来，宽阔绵长，像山林间松涛在低声说话。',
+    audio: 'audio/feng.mp3',
+    duration: '0:12',
+    freq: [80, 800]
   },
   {
-    id: 'thunder',
-    title: '风雷交加',
-    sub: '自然类 · 雷电',
-    icon: '⛈',
+    id: 'shui',
+    title: '水',
+    sub: '自然类 · 水声',
+    icon: '💧',
     color: 'blue',
     cat: '自然',
-    desc: '狂风呼啸、雷声滚滚、暴雨倾盆，震撼人心的自然之力。',
-    audio: 'audio/thunder.mp3',
-    duration: '3:30',
-    freq: [60, 200]
-  },
-  {
-    id: 'market',
-    title: '市井繁华',
-    sub: '生活类 · 市集',
-    icon: '🏮',
-    color: 'orange',
-    cat: '生活',
-    desc: '街头叫卖、行人交谈、孩童嬉闹，一幅生动的市井画卷。',
-    audio: 'audio/market.mp3',
-    duration: '3:45',
-    freq: [500, 2000]
-  },
-  {
-    id: 'kitchen',
-    title: '人间烟火',
-    sub: '生活类 · 庖厨',
-    icon: '🍳',
-    color: 'red',
-    cat: '生活',
-    desc: '切菜剁肉、油锅烹炒、碗碟碰撞，最抚凡人心的日常之声。',
-    audio: 'audio/kitchen.mp3',
-    duration: '2:55',
-    freq: [300, 2500]
-  },
-  {
-    id: 'battle',
-    title: '金戈铁马',
-    sub: '场景类 · 战场',
-    icon: '⚔',
-    color: 'brown',
-    cat: '场景',
-    desc: '战鼓擂动、兵器碰撞、将士呐喊、战马嘶鸣，铁血沙场。',
-    audio: 'audio/battle.mp3',
-    duration: '3:50',
-    freq: [100, 600]
-  },
-  {
-    id: 'temple',
-    title: '晨钟暮鼓',
-    sub: '场景类 · 寺庙',
-    icon: '🔔',
-    color: 'purple',
-    cat: '场景',
-    desc: '古刹钟声、木鱼敲击、僧侣诵经，心灵归于宁静。',
-    audio: 'audio/temple.mp3',
-    duration: '4:15',
-    freq: [100, 500]
-  },
-  {
-    id: 'opera',
-    title: '梨园风华',
-    sub: '艺术类 · 戏曲',
-    icon: '🎭',
-    color: 'purple',
-    cat: '艺术',
-    desc: '生旦净末丑，唱念做打，模仿不同行当的唱腔与念白。',
-    audio: 'audio/opera.mp3',
-    duration: '3:20',
-    freq: [400, 2000]
-  },
-  {
-    id: 'instrument',
-    title: '弦外之音',
-    sub: '艺术类 · 器乐',
-    icon: '🎵',
-    color: 'gold',
-    cat: '艺术',
-    desc: '以人声模仿二胡、琵琶、唢呐、笛子等多种民族乐器。',
-    audio: 'audio/instrument.mp3',
-    duration: '3:10',
-    freq: [200, 3000]
-  },
-  {
-    id: 'baby',
-    title: '婴啼童笑',
-    sub: '生活类 · 孩童',
-    icon: '👶',
-    color: 'pink',
-    cat: '生活',
-    desc: '婴儿啼哭、孩童欢笑、学语咿呀，天真烂漫的生命之声。',
-    audio: 'audio/baby.mp3',
-    duration: '2:30',
-    freq: [500, 1800]
-  },
-  {
-    id: 'wedding',
-    title: '花好月圆',
-    sub: '场景类 · 婚庆',
-    icon: '💮',
-    color: 'pink',
-    cat: '场景',
-    desc: '唢呐吹奏、鞭炮齐鸣、宾客喧哗，传统婚庆的热闹场面。',
-    audio: 'audio/wedding.mp3',
-    duration: '3:35',
-    freq: [400, 2500]
+    desc: '流水潺潺、水滴清响，细密而澄澈，听上几秒心就静了下来。',
+    audio: 'audio/shui.mp3',
+    duration: '0:16',
+    freq: [200, 2000]
   }
 ];
 
 // ===== Categories =====
-const CATEGORIES = ['全部', '飞禽', '家畜', '自然', '生活', '场景', '艺术'];
+const CATEGORIES = ['全部', '飞禽', '家畜', '自然'];
 
 // ===== State =====
 let state = {
@@ -916,6 +873,7 @@ let state = {
   playbackStartTime: 0,
   isPaused: false,
   pausedAt: 0,
+  sourceMode: 'file',
 };
 
 // ===== DOM refs =====
@@ -927,6 +885,7 @@ const playerTitle = $('playerTitle');
 const playerSub = $('playerSub');
 const playBtn = $('playBtn');
 const progressInner = $('progressInner');
+const progressBar = document.querySelector('.progress-bar');
 const volSlider = $('volSlider');
 const volBtn = $('volBtn');
 const toast = $('toast');
@@ -1003,12 +962,39 @@ function renderFavorites() {
 }
 
 // ===== Audio Engine =====
+// 真实录音用 <audio> 播放，直接双击 index.html（file://）也能用；
+// 万一某个音频文件缺失或浏览器不支持，会自动回退到合成音效，页面不会哑掉。
+const audioEl = new Audio();
+audioEl.preload = 'metadata';
+audioEl.loop = true;
+audioEl.volume = state.volume;
+
+const SYNTH_DURATION = 4;   // 合成音效的循环长度（秒）
+let fadeGain = 1;           // 循环接缝处的淡入淡出系数
+let fadeTarget = 1;
+
 function getAudioContext() {
   if (!state.audioContext) {
     state.audioContext = new (window.AudioContext || window.webkitAudioContext)();
   }
   return state.audioContext;
 }
+
+function applyVolume() {
+  const v = Math.max(0, Math.min(1, state.volume * fadeGain));
+  audioEl.volume = v;
+  if (state.gainNode) state.gainNode.gain.value = v;
+}
+
+// 平滑过渡音量，避免循环接缝处"咔哒"一声
+setInterval(() => {
+  if (Math.abs(fadeGain - fadeTarget) < 0.01) {
+    if (fadeGain !== fadeTarget) { fadeGain = fadeTarget; applyVolume(); }
+    return;
+  }
+  fadeGain += (fadeTarget - fadeGain) * 0.25;
+  applyVolume();
+}, 40);
 
 function generatePlaceholderSound(ctx, freqRange) {
   const sampleRate = ctx.sampleRate;
@@ -1046,17 +1032,60 @@ function generatePlaceholderSound(ctx, freqRange) {
   return buffer;
 }
 
-let isSeeking = false;
+function showPlayer(sound) {
+  playerTitle.textContent = sound.title;
+  playerSub.textContent = sound.sub;
+  player.classList.add('visible');
+  playBtn.textContent = '⏸';
+  renderSounds();
+  renderFavorites();
+}
 
-function startSound(sound) {
-  const ctx = getAudioContext();
-  if (ctx.state === 'suspended') {
-    ctx.resume();
+// 播放真实录音（atSeconds 可用于从暂停处继续）
+function startSound(sound, atSeconds) {
+  const from = Math.max(0, atSeconds || 0);
+  stopSound();
+  state.currentSound = sound;
+  state.sourceMode = 'file';
+  state.pausedAt = 0;
+
+  audioEl.src = sound.audio;
+  audioEl.loop = true;
+  fadeGain = 0.25;      // 起播时轻轻推上来
+  fadeTarget = 1;
+  applyVolume();
+
+  if (from > 0) {
+    audioEl.addEventListener('loadedmetadata', function once() {
+      audioEl.removeEventListener('loadedmetadata', once);
+      try { audioEl.currentTime = from; } catch (e) {}
+    });
   }
 
-  stopSound();
+  const played = audioEl.play();
+  if (played && typeof played.then === 'function') {
+    played.then(() => {
+      state.isPlaying = true;
+      state.isPaused = false;
+      showPlayer(sound);
+    }).catch(() => {
+      console.warn('[口韵] 无法播放 ' + sound.audio + '，已回退到合成音效');
+      startSynth(sound, from);
+    });
+  }
+}
 
-  // Generate placeholder audio
+// 合成音效回退（只在录音缺失时使用）
+function startSynth(sound, from) {
+  const ctx = getAudioContext();
+  if (ctx.state === 'suspended') ctx.resume();
+  audioEl.pause();
+  if (state.sourceNode) {
+    try { state.sourceNode.stop(); } catch(e) {}
+    state.sourceNode.disconnect();
+    state.sourceNode = null;
+  }
+
   const buffer = generatePlaceholderSound(ctx, sound.freq);
   state.sourceNode = ctx.createBufferSource();
   state.sourceNode.buffer = buffer;
@@ -1068,26 +1097,31 @@ function startSound(sound) {
   state.sourceNode.connect(state.gainNode);
   state.gainNode.connect(ctx.destination);
 
-  state.sourceNode.start(0, state.isPaused ? state.pausedAt : 0);
-  state.playbackStartTime = ctx.currentTime - (state.isPaused ? state.pausedAt : 0);
+  const at = Math.max(0, from || 0) % SYNTH_DURATION;
+  state.sourceNode.start(0, at);
+  state.playbackStartTime = ctx.currentTime - at;
+
+  state.sourceMode = 'synth';
   state.isPlaying = true;
-  state.currentSound = sound;
   state.isPaused = false;
-
-  playerTitle.textContent = sound.title;
-  playerSub.textContent = sound.sub;
-  player.classList.add('visible');
-  playBtn.textContent = '⏸';
-
-  renderSounds();
-  renderFavorites();
+  state.pausedAt = 0;
+  state.currentSound = sound;
+  showPlayer(sound);
 }
 
 function stopSound() {
+  audioEl.pause();
+  try { audioEl.currentTime = 0; } catch(e) {}
+  fadeGain = 1;
+  fadeTarget = 1;
   if (state.sourceNode) {
     try { state.sourceNode.stop(); } catch(e) {}
     state.sourceNode.disconnect();
     state.sourceNode = null;
+  }
+  if (state.gainNode) {
+    try { state.gainNode.disconnect(); } catch(e) {}
+    state.gainNode = null;
   }
   state.isPlaying = false;
   state.isPaused = false;
@@ -1100,30 +1134,59 @@ function stopSound() {
 }
 
 function togglePlay() {
-  if (state.isPlaying && state.currentSound) {
-    // Pause
+  if (!state.currentSound) return;
+
+  // 真实录音：直接暂停／继续，播放位置不丢
+  if (state.sourceMode === 'file') {
+    if (state.isPlaying) {
+      audioEl.pause();
+      state.isPlaying = false;
+      state.isPaused = true;
+      playBtn.textContent = '▶';
+      renderSounds();
+    } else {
+      audioEl.play().then(() => {
+        state.isPlaying = true;
+        state.isPaused = false;
+        playBtn.textContent = '⏸';
+        renderSounds();
+      }).catch(() => {});
+    }
+    return;
+  }
+
+  // 合成音效
+  if (state.isPlaying) {
     if (state.sourceNode) {
       try { state.sourceNode.stop(); } catch(e) {}
       state.sourceNode.disconnect();
       state.sourceNode = null;
     }
     state.isPaused = true;
-    state.pausedAt = (getAudioContext().currentTime - state.playbackStartTime) % 4;
+    state.pausedAt = (getAudioContext().currentTime - state.playbackStartTime) % SYNTH_DURATION;
     state.isPlaying = false;
     playBtn.textContent = '▶';
     renderSounds();
-  } else if (state.isPaused && state.currentSound) {
-    startSound(state.currentSound);
+  } else if (state.isPaused) {
+    startSynth(state.currentSound, state.pausedAt);
   }
 }
 
 function seekTo(percent) {
   if (!state.currentSound) return;
+  const p = Math.max(0, Math.min(1, percent));
+
+  if (state.sourceMode === 'file') {
+    const d = audioEl.duration;
+    if (!isFinite(d) || d <= 0) return;
+    try { audioEl.currentTime = p * d; } catch(e) {}
+    return;
+  }
+
   const ctx = getAudioContext();
-  const duration = 4; // placeholder duration
-  const t = percent * duration;
+  const t = p * SYNTH_DURATION;
   state.pausedAt = t;
-  if (state.isPlaying) {
+  if (state.isPlaying && state.gainNode) {
     if (state.sourceNode) {
       try { state.sourceNode.stop(); } catch(e) {}
       state.sourceNode.disconnect();
@@ -1140,14 +1203,24 @@ function seekTo(percent) {
 
 // ===== Update progress =====
 function updateProgress() {
-  if (!state.isPlaying || !state.currentSound) { return; }
-  const ctx = getAudioContext();
-  if (!ctx) return;
-  const elapsed = ctx.currentTime - state.playbackStartTime;
-  const duration = 4; // placeholder
-  const pct = (elapsed % duration) / duration * 100;
+  if (!state.isPlaying || !state.currentSound) return;
+  let pct = 0;
+
+  if (state.sourceMode === 'file') {
+    const d = audioEl.duration;
+    if (!isFinite(d) || d <= 0) return;
+    const remaining = d - audioEl.currentTime;
+    // 循环接缝处轻轻收一下再推上来，听感更自然
+    fadeTarget = (remaining < 0.35 || audioEl.currentTime < 0.15) ? 0.35 : 1;
+    pct = (audioEl.currentTime / d) * 100;
+  } else {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const elapsed = ctx.currentTime - state.playbackStartTime;
+    pct = (elapsed % SYNTH_DURATION) / SYNTH_DURATION * 100;
+  }
+
   progressInner.style.width = pct + '%';
-  requestAnimationFrame(updateProgress);
 }
 
 // ===== Favorites =====
@@ -1258,11 +1331,29 @@ favGrid.addEventListener('click', e => {
 // Player controls
 playBtn.addEventListener('click', togglePlay);
 
+// 进度条：点击或按住拖动都能跳转
+let isSeekingBar = false;
+function seekFromEvent(e) {
+  if (!progressBar) return;
+  const rect = progressBar.getBoundingClientRect();
+  const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+  const ratio = (clientX - rect.left) / rect.width;
+  seekTo(Math.max(0, Math.min(1, ratio)));
+}
+if (progressBar) {
+  progressBar.addEventListener('pointerdown', e => {
+    isSeekingBar = true;
+    seekFromEvent(e);
+    e.preventDefault();
+  });
+  window.addEventListener('pointermove', e => { if (isSeekingBar) seekFromEvent(e); });
+  window.addEventListener('pointerup', () => { isSeekingBar = false; });
+  window.addEventListener('pointercancel', () => { isSeekingBar = false; });
+}
+
 volSlider.addEventListener('input', () => {
   state.volume = parseFloat(volSlider.value);
-  if (state.gainNode) {
-    state.gainNode.gain.value = state.volume;
-  }
+  applyVolume();
   volBtn.textContent = state.volume === 0 ? '🔇' : state.volume < 0.3 ? '🔈' : state.volume < 0.7 ? '🔉' : '🔊';
 });
 
@@ -1334,6 +1425,8 @@ observer.observe(heritageSec);
 
 // ===== Init =====
 function init() {
+  const statCount = $('statCount');
+  if (statCount) statCount.textContent = SOUNDS.length;
   renderCategories();
   renderSounds();
   renderFavorites();
@@ -1360,15 +1453,14 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// ===== Audio file loading utility =====
-// When you add real audio files, the app will use them automatically.
-// Place your .mp3 files in the /audio/ folder matching the 'audio' paths above.
-// No other code changes needed. The placeholder sounds will be replaced
-// by your actual 口技 recordings.
+// ===== 音频说明 =====
+// 所有录音存放在 /audio/ 目录，与 SOUNDS 里每条的 audio 路径一一对应。
+// 想换某一段声音：把新文件放进 audio/ 覆盖同名文件即可，无需改代码。
+// 想加新的一段：在 SOUNDS 里复制一条，改 id / title / audio 即可。
 
-console.log('🎭 口韵加载完成');
-console.log('📁 将您的口技录音放入 audio/ 目录即可替换占位音效');
-console.log('💡 支持的格式: MP3, WAV, OGG');
+console.log('🎭 口韵加载完成，已载入 ' + SOUNDS.length + ' 段声音档案');
+console.log('📁 录音目录：audio/  （替换同名文件即可更新声音）');
+console.log('💡 支持格式：MP3、WAV、OGG、M4A');
 </script>
 </body>
 </html>
